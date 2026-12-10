@@ -1,0 +1,2 @@
+This is a sample file to test git installation and workflow.
+Created as part of Crio.Do Take Home Session setup.
