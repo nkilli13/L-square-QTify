@@ -1,0 +1,42 @@
+.section {
+  padding: 1.75rem 0 2.5rem;
+}
+
+.section + .section {
+  border-top: 1px solid #34c94b;
+}
+
+.section__heading {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+}
+
+.section__heading h2 {
+  color: #fff;
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.section__toggle {
+  background: transparent;
+  border: 0;
+  color: #34c94b;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  padding: 0.35rem 0;
+}
+
+.section__toggle:hover,
+.section__toggle:focus-visible {
+  color: #209a34;
+  text-decoration: underline;
+}
+
+.section__content {
+  min-height: 5rem;
+}

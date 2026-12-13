@@ -1,0 +1,37 @@
+.songs-section__tabs.MuiTabs-root {
+  margin: 0 0 1.25rem;
+  min-height: 2.75rem;
+}
+
+.songs-section__tabs .MuiTabs-flexContainer {
+  gap: 1rem;
+}
+
+.songs-section__tabs .MuiTab-root {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  min-height: 2.75rem;
+  min-width: 4rem;
+  padding: 0.5rem 0.75rem;
+  text-transform: none;
+}
+
+.songs-section__tabs .MuiTab-root.Mui-selected {
+  background: transparent;
+  color: #fff;
+}
+
+.songs-section__tabs .songs-section__indicator {
+  background: #34c94b;
+  border-radius: 1rem;
+  height: 0.25rem;
+}
+
+.songs-section__tabs .MuiTabs-scrollButtons {
+  color: #34c94b;
+}

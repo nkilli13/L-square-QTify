@@ -1,0 +1,43 @@
+.album-card {
+  background: #fff;
+  border-radius: 0.55rem;
+  box-shadow: 0 2px 9px rgb(0 0 0 / 14%);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.album-card__image {
+  aspect-ratio: 1 / 1;
+  background: #e8e8e8;
+  display: block;
+  object-fit: cover;
+  width: 100%;
+}
+
+.album-card__details {
+  padding: 0.65rem 0.7rem 0.8rem;
+}
+
+.album-card__follows {
+  background: #121212;
+  color: #fff;
+  font-size: 0.72rem;
+  height: auto;
+  line-height: 1.4;
+  padding: 0.2rem 0.55rem;
+}
+
+.album-card__follows .MuiChip-label {
+  padding: 0;
+}
+
+.album-card__title {
+  color: #121212;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 0.55rem 0 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

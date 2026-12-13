@@ -1,0 +1,88 @@
+.hero {
+  align-items: center;
+  background: #121212;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  margin: 0 auto;
+  max-width: 1440px;
+  min-height: 15rem;
+  overflow: hidden;
+  padding: 2rem clamp(1.5rem, 8vw, 8rem);
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-eyebrow {
+  color: #34c94b;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  margin: 0 0 0.85rem;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: clamp(1.65rem, 3.4vw, 2.7rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.22;
+  margin: 0;
+  max-width: 44rem;
+}
+
+.hero-art {
+  flex: 0 0 min(28vw, 17rem);
+  margin-left: 2rem;
+}
+
+.hero-art svg {
+  display: block;
+  height: auto;
+  overflow: visible;
+  width: 100%;
+}
+
+.hero-art__wave {
+  fill: none;
+  opacity: 0.35;
+  stroke: #34c94b;
+  stroke-linecap: round;
+  stroke-width: 4;
+}
+
+.hero-art__headband,
+.hero-art__detail {
+  fill: none;
+  stroke: #34c94b;
+  stroke-linecap: round;
+  stroke-width: 8;
+}
+
+.hero-art__ear {
+  fill: #34c94b;
+}
+
+.hero-art__detail {
+  stroke: #121212;
+  stroke-width: 3;
+}
+
+.hero-art__dot {
+  fill: #34c94b;
+}
+
+@media (max-width: 600px) {
+  .hero {
+    min-height: 13rem;
+    padding: 2rem 1.25rem;
+  }
+
+  .hero-art {
+    flex-basis: 5rem;
+    margin-left: 0.5rem;
+  }
+}

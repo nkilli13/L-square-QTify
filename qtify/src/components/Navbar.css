@@ -1,0 +1,119 @@
+.navbar {
+  align-items: center;
+  background: #121212;
+  display: flex;
+  gap: 2rem;
+  justify-content: space-between;
+  min-height: 4.5rem;
+  padding: 0.75rem clamp(1.25rem, 5vw, 5rem);
+}
+
+.brand {
+  align-items: center;
+  color: #34c94b;
+  display: inline-flex;
+  flex: 0 0 auto;
+  font-size: 1.55rem;
+  font-weight: 800;
+  gap: 0.35rem;
+  letter-spacing: -0.07em;
+  text-decoration: none;
+}
+
+.brand-mark {
+  align-items: center;
+  background: #34c94b;
+  border-radius: 0.35rem;
+  display: inline-flex;
+  height: 2rem;
+  justify-content: center;
+  width: 2rem;
+}
+
+.brand-mark svg {
+  fill: none;
+  height: 1.4rem;
+  stroke: #121212;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.2;
+  width: 1.4rem;
+}
+
+.search-box {
+  align-items: center;
+  background: #fff;
+  border: 1px solid #d9d9d9;
+  border-radius: 0.5rem;
+  display: flex;
+  max-width: 34rem;
+  min-height: 2.75rem;
+  overflow: hidden;
+  width: min(48vw, 34rem);
+}
+
+.search-box input {
+  background: transparent;
+  border: 0;
+  color: #121212;
+  flex: 1;
+  font: inherit;
+  min-width: 0;
+  outline: 0;
+  padding: 0.7rem 0.9rem;
+}
+
+.search-box input::placeholder {
+  color: #686868;
+}
+
+.search-icon {
+  align-items: center;
+  border-left: 1px solid #dedede;
+  display: flex;
+  height: 2.75rem;
+  justify-content: center;
+  width: 3rem;
+}
+
+.search-icon svg {
+  fill: none;
+  height: 1.2rem;
+  stroke: #121212;
+  stroke-linecap: round;
+  stroke-width: 2;
+  width: 1.2rem;
+}
+
+.feedback-button {
+  background: #121212;
+  border: 1px solid #34c94b;
+  border-radius: 0.5rem;
+  color: #34c94b;
+  cursor: pointer;
+  flex: 0 0 auto;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.7rem 1rem;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.feedback-button:hover,
+.feedback-button:focus-visible {
+  background: #34c94b;
+  color: #121212;
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    padding: 0.8rem 1rem;
+  }
+
+  .search-box {
+    flex: 1 1 100%;
+    order: 1;
+    width: 100%;
+  }
+}
