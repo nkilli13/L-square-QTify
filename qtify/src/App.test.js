@@ -94,8 +94,13 @@ afterEach(() => {
 test('loads top albums and filters them from the navbar search', async () => {
   render(<App />);
 
-  const topAlbumsSection = screen.getByRole('heading', { name: 'Top Albums' }).closest('section');
-  const newAlbumsSection = screen.getByRole('heading', { name: 'New Albums' }).closest('section');
+const topAlbumsSection = screen.getByRole('region', {
+  name: 'Top Albums',
+});
+
+const newAlbumsSection = screen.getByRole('region', {
+  name: 'New Albums',
+});
   expect(
     await within(topAlbumsSection).findByRole('heading', { name: 'Bollywood Hits' }),
   ).toBeInTheDocument();
@@ -120,26 +125,66 @@ test('loads top albums and filters them from the navbar search', async () => {
   ).not.toBeInTheDocument();
 });
 
-test('can collapse the album section and open the feedback form', async () => {
+
+test('can expand and collapse the album section and open the feedback form', async () => {
   render(<App />);
-  const topAlbumsSection = screen.getByRole('heading', { name: 'Top Albums' }).closest('section');
+
+  const topAlbumsSection = screen
+    .getByRole('heading', { name: 'Top Albums' })
+    .closest('section');
+
   expect(
-    await within(topAlbumsSection).findByRole('heading', { name: 'Bollywood Hits' }),
+    await within(topAlbumsSection).findByRole('heading', {
+      name: 'Bollywood Hits',
+    }),
   ).toBeInTheDocument();
 
-  fireEvent.click(screen.getAllByRole('button', { name: 'Collapse' })[0]);
-  expect(screen.getByRole('region', { name: 'Top Albums carousel' })).toBeInTheDocument();
-  expect(within(topAlbumsSection).getByRole('button', { name: 'Show All' })).toHaveAttribute(
-    'aria-expanded',
-    'false',
+  // Initially, the album section should be collapsed.
+  const showAllButton = within(topAlbumsSection).getByRole('button', {
+    name: 'Show All',
+  });
+
+  expect(showAllButton).toHaveAttribute('aria-expanded', 'false');
+  expect(
+    within(topAlbumsSection).getByRole('region', {
+      name: 'Top Albums carousel',
+    }),
+  ).toBeInTheDocument();
+
+  // Expand the album section.
+  fireEvent.click(showAllButton);
+
+  expect(
+    within(topAlbumsSection).getByRole('button', { name: 'Collapse' }),
+  ).toHaveAttribute('aria-expanded', 'true');
+
+  // Collapse the album section again.
+  fireEvent.click(
+    within(topAlbumsSection).getByRole('button', { name: 'Collapse' }),
   );
 
-  fireEvent.click(screen.getByRole('button', { name: 'Give Feedback' }));
-  expect(screen.getByRole('dialog')).toBeInTheDocument();
   expect(
-    screen.getByRole('textbox', { name: 'How can we make Qtify better?' }),
+    within(topAlbumsSection).getByRole('region', {
+      name: 'Top Albums carousel',
+    }),
+  ).toBeInTheDocument();
+
+  expect(
+    within(topAlbumsSection).getByRole('button', { name: 'Show All' }),
+  ).toHaveAttribute('aria-expanded', 'false');
+
+  // Verify the feedback form.
+  fireEvent.click(screen.getByRole('button', { name: 'Give Feedback' }));
+
+  expect(screen.getByRole('dialog')).toBeInTheDocument();
+
+  expect(
+    screen.getByRole('textbox', {
+      name: 'How can we make Qtify better?',
+    }),
   ).toBeInTheDocument();
 });
+
 
 test('filters real song-shaped data by genre and displays likes without a section toggle', async () => {
   render(<App />);

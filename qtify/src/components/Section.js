@@ -2,16 +2,16 @@ import { useState } from 'react';
 import './Section.css';
 
 function Section({ children, title, showToggle = true }) {
-  const [showAll, setShowAll] = useState(true);
+  const [showAll, setShowAll] = useState(false);
   const contentId = `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-content`;
   const collapsed = showToggle ? !showAll : true;
   const content =
     typeof children === 'function' ? children({ collapsed }) : children;
 
   return (
-    <section className="section">
+    <section aria-labelledby={`${contentId}-heading`} className="section">
       <div className="section__heading">
-        <h2>{title}</h2>
+        <h2 id={`${contentId}-heading`}>{title}</h2>
         {showToggle && (
           <button
             aria-controls={contentId}
