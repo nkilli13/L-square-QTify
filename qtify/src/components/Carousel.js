@@ -18,9 +18,18 @@ function Carousel({ ariaLabel, items, itemLabel = 'items', renderItem }) {
   const [isEnd, setIsEnd] = useState(false);
 
   function updateEdges(instance) {
-    setIsBeginning(instance.isBeginning);
-    setIsEnd(instance.isEnd);
-  }
+  setIsBeginning((previous) =>
+    previous === instance.isBeginning
+      ? previous
+      : instance.isBeginning,
+  );
+
+  setIsEnd((previous) =>
+    previous === instance.isEnd
+      ? previous
+      : instance.isEnd,
+  );
+}
 
   return (
     <div aria-label={ariaLabel} className="carousel" role="region">
