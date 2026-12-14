@@ -1,6 +1,6 @@
 .hero {
   align-items: center;
-  background: #121212;
+  background: var(--qtify-dark, #121212);
   color: #fff;
   display: flex;
   justify-content: space-between;
@@ -16,15 +16,6 @@
   z-index: 1;
 }
 
-.hero-eyebrow {
-  color: #34c94b;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  margin: 0 0 0.85rem;
-  text-transform: uppercase;
-}
-
 .hero h1 {
   font-size: clamp(1.65rem, 3.4vw, 2.7rem);
   font-weight: 700;
@@ -34,12 +25,17 @@
   max-width: 44rem;
 }
 
+.hero-description {
+  font-size: 1.15rem;
+  margin: 0.9rem 0 0;
+}
+
 .hero-art {
   flex: 0 0 min(28vw, 17rem);
   margin-left: 2rem;
 }
 
-.hero-art svg {
+.hero-art img {
   display: block;
   height: auto;
   overflow: visible;

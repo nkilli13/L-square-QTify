@@ -2,6 +2,10 @@
   min-height: 100vh;
 }
 
+.hero-background {
+  background: var(--qtify-dark, #121212);
+}
+
 .content {
   background: #121212;
   color: #fff;

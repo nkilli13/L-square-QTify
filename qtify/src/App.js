@@ -25,34 +25,38 @@ function App() {
         searchValue={query}
       />
       <main>
-        <Hero />
+        <div className="hero-background">
+          <Hero />
+        </div>
         <div className="content">
-          <Section title="Top Albums">
-            {({ collapsed }) => (
-              <AlbumCollection
-                albums={topAlbums.data}
-                collapsed={collapsed}
-                error={topAlbums.error}
-                loading={topAlbums.loading}
-                onRetry={topAlbums.retry}
-                query={query}
-                title="Top Albums"
-              />
-            )}
-          </Section>
-          <Section title="New Albums">
-            {({ collapsed }) => (
-              <AlbumCollection
-                albums={newAlbums.data}
-                collapsed={collapsed}
-                error={newAlbums.error}
-                loading={newAlbums.loading}
-                onRetry={newAlbums.retry}
-                query={query}
-                title="New Albums"
-              />
-            )}
-          </Section>
+          <section aria-label="Albums" className="albums-section">
+            <Section title="Top Albums">
+              {({ collapsed }) => (
+                <AlbumCollection
+                  albums={topAlbums.data}
+                  collapsed={collapsed}
+                  error={topAlbums.error}
+                  loading={topAlbums.loading}
+                  onRetry={topAlbums.retry}
+                  query={query}
+                  title="Top Albums"
+                />
+              )}
+            </Section>
+            <Section title="New Albums">
+              {({ collapsed }) => (
+                <AlbumCollection
+                  albums={newAlbums.data}
+                  collapsed={collapsed}
+                  error={newAlbums.error}
+                  loading={newAlbums.loading}
+                  onRetry={newAlbums.retry}
+                  query={query}
+                  title="New Albums"
+                />
+              )}
+            </Section>
+          </section>
           <Section showToggle={false} title="Songs">
             <SongsSection />
           </Section>

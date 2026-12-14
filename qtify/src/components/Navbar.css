@@ -17,6 +17,8 @@
   font-weight: 800;
   gap: 0.35rem;
   letter-spacing: -0.07em;
+  margin-left: 1.5rem;
+  align-self: center;
   text-decoration: none;
 }
 
@@ -92,7 +94,8 @@
   color: #34c94b;
   cursor: pointer;
   flex: 0 0 auto;
-  font: inherit;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
   font-weight: 600;
   padding: 0.7rem 1rem;
   transition: background-color 160ms ease, color 160ms ease;
@@ -115,5 +118,9 @@
     flex: 1 1 100%;
     order: 1;
     width: 100%;
+  }
+
+  .brand {
+    margin-left: 0;
   }
 }
